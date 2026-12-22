@@ -1,0 +1,34 @@
+<idea-plugin>
+    <id>com.github.hitan.switch2codex</id>
+    <name>Switch2Codex</name>
+    <vendor>hitan</vendor>
+    <description><![CDATA[
+        Opens files and selected code in the Codex desktop app.
+        <ul>
+            <li><b>Open in Codex</b>: right-click a file in the editor or project view.</li>
+            <li><b>Send Selection to Codex</b>: right-click a selection to hand the snippet to a new Codex chat.</li>
+        </ul>
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Switch2Codex" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="Switch2Codex.OpenFile"
+                class="com.github.hitan.switch2codex.OpenFileInCodexAction"
+                text="Open in Codex"
+                description="Opens the selected file in the Codex desktop app">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="first" relative-to-action="EditSource"/>
+            <add-to-group group-id="NavbarPopupMenu" anchor="first"/>
+        </action>
+        <action id="Switch2Codex.SendSelection"
+                class="com.github.hitan.switch2codex.SendSelectionToCodexAction"
+                text="Send Selection to Codex"
+                description="Sends the selected code to a new Codex chat">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+        </action>
+    </actions>
+</idea-plugin>
